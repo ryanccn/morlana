@@ -26,7 +26,7 @@ jobs:
           persist-credentials: false
 
       - name: Install Nix
-        uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # ratchet:cachix/install-nix-action@v32.1.0
+        uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # ratchet:cachix/install-nix-action@v32.1.1
 
       - name: Build
         id: build
@@ -35,7 +35,7 @@ jobs:
           echo "out_path=$out_path" >> "$GITHUB_OUTPUT"
 
       - name: Push to Cachix
-        uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # ratchet:cachix/cachix-action@v17
+        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # ratchet:cachix/cachix-action@v18.0.0
         with:
           name: ryanccn
           pathsToPush: "${{ steps.build.outputs.out_path }}"
